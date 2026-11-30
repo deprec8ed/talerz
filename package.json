@@ -10,5 +10,5 @@
     "start": "npm run start -w server",
     "test": "npm test -w server"
   },
-  "engines": { "node": ">=22.5" }
+  "engines": { "node": ">=22.9" }
 }

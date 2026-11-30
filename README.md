@@ -25,7 +25,7 @@ Self-hosted, installable on an iPhone home screen, no accounts, no ads.
 
 ## Quick start (WSL / Linux)
 
-Needs **Node.js 22.5+** (for the built-in SQLite) and git. Docker only for deployment.
+Needs **Node.js 22.9+** (for the built-in SQLite and `.env` loading) and git. Docker only for deployment.
 
 ```bash
 git clone <this repo> talerz && cd talerz

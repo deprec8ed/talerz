@@ -9,10 +9,10 @@ warn() { echo "${c_red}!${c_off} $*" >&2; }
 die() { warn "$*"; exit 1; }
 
 need_node() {
-  command -v node >/dev/null || die "Node.js 22.5+ is required (https://nodejs.org or 'nvm install 22')."
+  command -v node >/dev/null || die "Node.js 22.9+ is required (https://nodejs.org or 'nvm install 22')."
   local v; v="$(node -p 'process.versions.node')"
-  node -e "const [a,b]=process.versions.node.split('.').map(Number);process.exit(a>22||(a===22&&b>=5)?0:1)" \
-    || die "Node $v is too old: Talerz needs 22.5+ for its built-in SQLite."
+  node -e "const [a,b]=process.versions.node.split('.').map(Number);process.exit(a>22||(a===22&&b>=9)?0:1)" \
+    || die "Node $v is too old: Talerz needs 22.9+ (built-in SQLite and .env loading)."
 }
 
 version() { node -p "require('./package.json').version"; }

@@ -20,3 +20,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 - Installable PWA (home-screen icon, standalone mode, light and dark themes).
 - Docker image, docker compose, and bash scripts for setup, dev, test, backup, deploy and release.
 - CI on GitHub Actions: API tests, web build, Docker build.
+
+### Fixed
+- `npm start` and `npm run dev -w server` now read settings from `.env` (e.g. APP_PIN).
