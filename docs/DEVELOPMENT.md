@@ -1,13 +1,13 @@
 # Development process
 
-A small, old-school SDLC: nothing lands on `master` without a branch and a pull request,
+A small, old-school SDLC: nothing lands on `main` without a branch and a pull request,
 and every deploy is a tagged version with changelog notes.
 
 ## Branches
 
 | Branch | Purpose |
 |---|---|
-| `master` | Always releasable. Protected: changes arrive only through PRs. |
+| `main` | Always releasable. Protected: changes arrive only through PRs. |
 | `feature/<short-name>` | New functionality, e.g. `feature/barcode-camera`. |
 | `fix/<short-name>` | Bug fixes. |
 | `chore/<short-name>` | Tooling, dependencies, docs. |
@@ -16,11 +16,11 @@ and every deploy is a tagged version with changelog notes.
 ## Day-to-day flow
 
 ```bash
-git checkout master && git pull
+git checkout main && git pull
 git checkout -b feature/my-change
 # ... work, commit in small steps ...
 scripts/test.sh                         # same checks as CI
-git push -u origin feature/my-change    # open a PR into master
+git push -u origin feature/my-change    # open a PR into main
 ```
 
 Every PR:
@@ -47,8 +47,8 @@ been released; append a new one. Migrations run automatically on start-up.
 
 ```bash
 scripts/release.sh prepare 0.2.0   # makes release/0.2.0 with version bump + changelog, pushes it
-# open PR release/0.2.0 -> master, merge it
-scripts/release.sh tag 0.2.0       # tags v0.2.0 on master
+# open PR release/0.2.0 -> main, merge it
+scripts/release.sh tag 0.2.0       # tags v0.2.0 on main
 scripts/deploy.sh v0.2.0           # on the server: backup, build, restart, health check
 ```
 
@@ -56,7 +56,7 @@ Rolling back is `scripts/deploy.sh v0.1.0` (the database is backed up before eve
 
 ## Recommended GitHub settings
 
-Settings → Branches → add a rule for `master`: require a pull request, require the `ci` check to pass.
+Settings → Branches → add a rule for `main`: require a pull request, require the `ci` check to pass.
 
 ## WSL notes
 

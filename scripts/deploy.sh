@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 # Build and (re)start Talerz with Docker. Run on the server (or WSL to try it).
-# Usage: scripts/deploy.sh [git-ref]   e.g. scripts/deploy.sh v0.1.0   (default: latest master)
+# Usage: scripts/deploy.sh [git-ref]   e.g. scripts/deploy.sh v0.1.0   (default: latest main)
 source "$(dirname "$0")/lib.sh"
 command -v docker >/dev/null || die "Docker is required."
 [[ -f .env ]] || die "No .env yet. Run scripts/setup.sh first (or cp .env.example .env)."
 
-ref="${1:-master}"
+ref="${1:-main}"
 if [[ -d .git ]]; then
   info "Updating code to $ref"
   git fetch --tags origin
   git checkout -q "$ref"
-  [[ "$ref" == master ]] && git pull -q --ff-only origin master
+  [[ "$ref" == main ]] && git pull -q --ff-only origin main
 fi
 
 mkdir -p data backups

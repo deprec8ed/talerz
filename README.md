@@ -73,5 +73,5 @@ docs/     Development process.
 
 ## Development process
 
-Feature branches → pull request → `master`, versioned releases with a changelog.
+Feature branches → pull request → `main`, versioned releases with a changelog.
 See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
