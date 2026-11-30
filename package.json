@@ -1,0 +1,14 @@
+{
+  "name": "talerz",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Talerz: a two-person calorie and macro tracker for shared home cooking",
+  "workspaces": ["server", "web"],
+  "scripts": {
+    "dev": "bash scripts/dev.sh",
+    "build": "npm run build -w web",
+    "start": "npm run start -w server",
+    "test": "npm test -w server"
+  },
+  "engines": { "node": ">=22.5" }
+}
