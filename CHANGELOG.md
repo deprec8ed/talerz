@@ -24,4 +24,5 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 - CI on GitHub Actions: API tests, web build, Docker build.
 
 ### Fixed
+- `npm start` and `npm run dev -w server` now read settings from `.env` (e.g. APP_PIN).
 - The "Scan a barcode" option in the Log food menu now shows its icon.
