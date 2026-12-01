@@ -1098,6 +1098,9 @@ a {
 .add-quick .add-icon {
   background: linear-gradient(135deg, #a3e635, #059669);
 }
+.add-scan .add-icon {
+  background: linear-gradient(135deg, #a78bfa, #7c3aed);
+}
 .add-text {
   flex: 1;
   display: flex;
