@@ -26,7 +26,7 @@ const TITLES = {
  *  - leftover: plate from a pot cooked earlier
  * Every mode allows per-person extras (bread, cheese on top…).
  */
-export function MealComposer({ mode, date, slot: initialSlot, personId, dish, batch, onClose, onSaved }) {
+export function MealComposer({ mode, date, slot: initialSlot, personId, dish, batch, scan, onClose, onSaved }) {
   const { people: allPeople, notify, reloadBatches, reloadDishes } = useData();
   // Whoever is holding the phone comes first.
   const people = useMemo(
@@ -56,7 +56,7 @@ export function MealComposer({ mode, date, slot: initialSlot, personId, dish, ba
     ),
   );
   const [saveTemplate, setSaveTemplate] = useState(false);
-  const [picker, setPicker] = useState(mode === 'quick' && !dish ? { type: 'ingredient' } : null);
+  const [picker, setPicker] = useState(mode === 'quick' && !dish ? { type: 'ingredient', scan } : null);
   const [busy, setBusy] = useState(false);
 
   const activePeople = people.filter((p) => eaters[p.id]?.on);
@@ -409,6 +409,7 @@ export function MealComposer({ mode, date, slot: initialSlot, personId, dish, ba
             if (mode === 'quick' && !ingredients.length) onClose();
           }}
           onPick={onPicked}
+          startWithScan={Boolean(picker.scan)}
         />
       )}
     </>

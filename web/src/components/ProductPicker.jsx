@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Search, Globe, Sparkles, PenLine, ScanBarcode, Star, ChevronLeft } from 'lucide-react';
+import { BarcodeScanner } from './BarcodeScanner.jsx';
 import { Sheet } from './Sheet.jsx';
 import { ProductForm } from './ProductForm.jsx';
 import { api } from '../api.js';
@@ -35,13 +36,14 @@ export function ProductRow({ p, onClick, right }) {
  * Search the family's food library; fall back to Open Food Facts, an AI estimate,
  * or manual entry. Calls onPick(product) with a saved product.
  */
-export function ProductPicker({ onPick, onClose, title = 'Add food' }) {
+export function ProductPicker({ onPick, onClose, title = 'Add food', startWithScan = false }) {
   const { products, session, notify } = useData();
   const [q, setQ] = useState('');
   const [view, setView] = useState('list'); // list | off | form
   const [offResults, setOffResults] = useState([]);
   const [loading, setLoading] = useState(false);
   const [draft, setDraft] = useState(null);
+  const [scanning, setScanning] = useState(startWithScan);
 
   const filtered = useMemo(() => {
     const words = fold(q).split(/\s+/).filter(Boolean);
@@ -63,6 +65,34 @@ export function ProductPicker({ onPick, onClose, title = 'Add food' }) {
     } catch (err) {
       notify(err.message, 'err');
       setOffResults([]);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleCode(code) {
+    setScanning(false);
+    setQ(code);
+    // Already in our foods? Then a scan is all it takes.
+    const known = products.find((p) => p.barcode === code);
+    if (known) {
+      notify(`Found: ${known.name}`);
+      return onPick(known);
+    }
+    setView('off');
+    setLoading(true);
+    setOffResults([]);
+    try {
+      const items = await api.get(`/lookup/off?barcode=${code}`);
+      if (items.length) {
+        openForm(items[0]);
+      } else {
+        notify('Not in Open Food Facts yet. Type it from the label once and it’s saved.', 'err');
+        openForm({ barcode: code });
+      }
+    } catch (err) {
+      notify(err.message, 'err');
+      openForm({ barcode: code });
     } finally {
       setLoading(false);
     }
@@ -92,6 +122,9 @@ export function ProductPicker({ onPick, onClose, title = 'Add food' }) {
               onChange={(e) => setQ(e.target.value)}
               enterKeyHint="search"
             />
+            <button className="icon-btn scan-btn" onClick={() => setScanning(true)} aria-label="Scan a barcode">
+              <ScanBarcode size={20} />
+            </button>
           </div>
           <div className="plist">
             {filtered.map((p) => (
@@ -150,6 +183,7 @@ export function ProductPicker({ onPick, onClose, title = 'Add food' }) {
           onSaved={(p) => onPick(p)}
         />
       )}
+      {scanning && <BarcodeScanner onDetected={handleCode} onClose={() => setScanning(false)} />}
     </Sheet>
   );
 }
