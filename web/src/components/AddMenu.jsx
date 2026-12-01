@@ -1,4 +1,4 @@
-import { CookingPot, Users, Zap, ChevronRight } from 'lucide-react';
+import { CookingPot, Users, Zap, ScanBarcode, ChevronRight } from 'lucide-react';
 import { Sheet } from './Sheet.jsx';
 import { useData } from '../store.jsx';
 import { fmt } from '../util.js';
@@ -22,6 +22,14 @@ const OPTIONS = [
     title: 'Quick add',
     desc: 'A single food, like a snack or a coffee.',
   },
+  {
+    mode: 'quick',
+    key: 'scan',
+    opts: { scan: true },
+    icon: ScanBarcode,
+    title: 'Scan a barcode',
+    desc: 'Point the camera at a package. Known foods log in one step.',
+  },
 ];
 
 export function AddMenu({ onChoose, onClose }) {
@@ -30,7 +38,7 @@ export function AddMenu({ onChoose, onClose }) {
     <Sheet title="Log food" onClose={onClose}>
       <div className="add-options">
         {OPTIONS.map((o) => (
-          <button key={o.mode} className={`add-opt add-${o.mode}`} onClick={() => onChoose(o.mode)}>
+          <button key={o.key || o.mode} className={`add-opt add-${o.key || o.mode}`} onClick={() => onChoose(o.mode, o.opts)}>
             <span className="add-icon">
               <o.icon size={22} />
             </span>
